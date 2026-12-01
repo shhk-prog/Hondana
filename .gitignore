@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+
+# ---- 本のデータは GitHub に上げない ----
+# 通常は ~/Library/Application Support/Hondana/library に保存され、このフォルダには入りません。
+# 設定で保存先をこのフォルダの中にした場合も上がらないようにしておきます。
+library/
+library.json
+library.json.*
+*.broken-*
+covers/
+photos/
+settings.json
+*.csv
+お家図書館-*

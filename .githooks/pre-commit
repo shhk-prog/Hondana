@@ -1,0 +1,9 @@
+#!/bin/bash
+# 本のデータ（蔵書・表紙・写真・設定）がコミットに入っていたら止める
+bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)(library\.json|settings\.json)|(^|/)(covers|photos|library)/|お家図書館-.*\.(csv|md|json)$' || true)
+if [ -n "$bad" ]; then
+  echo "✋ 本のデータがコミットに含まれています。GitHub には上げないので止めました："
+  echo "$bad" | sed 's/^/   /'
+  echo "（取り消すには: git restore --staged <ファイル>）"
+  exit 1
+fi

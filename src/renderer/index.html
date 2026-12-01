@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' file:">
+  <title>Hondana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand"><span class="brand-mark">本</span><span class="brand-name">Hondana</span><span class="brand-sub">お家図書館</span></div>
+    <div class="search">
+      <input id="q" type="search" placeholder="書名・著者・出版社・キーワード・ISBNで検索">
+    </div>
+    <div class="actions">
+      <button id="btn-mobile" class="primary">📱 スマホで取り込む</button>
+      <button id="btn-add">＋ 追加</button>
+      <button id="btn-settings" class="icon" title="設定・書き出し">⚙︎</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar"></nav>
+    <main class="content" id="content"></main>
+    <aside class="drawer" id="drawer" hidden></aside>
+  </div>
+
+  <div class="dropzone" id="dropzone" hidden><div>写真をドロップすると取り込みます<br><small>バーコード → 見つからなければ背表紙の文字を読み取り</small></div></div>
+  <div class="modal-bg" id="modal-bg" hidden><div class="modal" id="modal"></div></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="../../node_modules/@zxing/library/umd/index.min.js"></script>
+  <script src="barcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

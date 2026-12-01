@@ -1,0 +1,35 @@
+{
+  "name": "hondana",
+  "productName": "Hondana",
+  "version": "0.7.0",
+  "description": "お家図書館：家にある本を一覧・分類・統計で管理し、スマホの写真から登録する",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac dir",
+    "install-app": "bash scripts/install.sh"
+  },
+  "dependencies": {
+    "@zxing/library": "^0.21.3",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "app.hondana.homelibrary",
+    "productName": "Hondana",
+    "files": [
+      "src/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": "dir",
+      "identity": null
+    }
+  }
+}

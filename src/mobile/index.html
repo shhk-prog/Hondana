@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5d50">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Hondana 取り込み</title>
+<style>
+  :root { --paper:#f6f1e7; --paper-2:#efe7d8; --card:#fffdf8; --ink:#2b2118; --ink-2:#5d4f42; --ink-3:#8f8070; --line:#e2d7c4; --accent:#2f5d50; --accent-2:#e3efe9; --warn:#a5542b; --warn-bg:#fbeee5; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#1d1915; --paper-2:#26211b; --card:#2c261f; --ink:#f0e8dc; --ink-2:#cbbfae; --ink-3:#978a7a; --line:#3d352c; --accent:#7fbfa9; --accent-2:#253a33; --warn:#e39a72; --warn-bg:#3a2a20; } }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--paper); color: var(--ink); font-size: 15px; padding-bottom: 40px; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--accent); color: #fff; padding: 12px 16px calc(12px); display: flex; align-items: baseline; gap: 8px; }
+  @media (prefers-color-scheme: dark) { header { color: #10201b; } }
+  header b { font-family: "Hiragino Mincho ProN", "Noto Serif JP", serif; font-size: 19px; }
+  header span { opacity: .85; font-size: 13px; }
+  header .total { margin-left: auto; }
+  main { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  label.h { display: block; font-size: 12px; color: var(--ink-3); margin-bottom: 6px; }
+  select, input { font: inherit; color: inherit; width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { border: none; padding: 11px 6px; font: inherit; background: var(--card); color: var(--ink-2); }
+  .seg button.on { background: var(--accent-2); color: var(--accent); font-weight: 600; }
+  .seg button:disabled { opacity: .45; }
+  .hint { font-size: 12px; color: var(--ink-3); line-height: 1.6; margin-top: 8px; }
+  .shoot { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 14px; font: inherit; background: var(--card); color: var(--ink); text-align: center; }
+  .btn.big { background: var(--accent); color: #fff; border-color: var(--accent); font-size: 17px; font-weight: 600; padding: 22px 12px; }
+  @media (prefers-color-scheme: dark) { .btn.big { color: #10201b; } }
+  .btn:active { transform: scale(.98); }
+  .row { display: flex; gap: 8px; }
+  .row input { flex: 1; }
+  .row .btn { padding: 10px 14px; }
+  .up { font-size: 13px; color: var(--ink-2); display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+  .up:first-child { border-top: none; }
+  .up.error { color: var(--warn); }
+  .up .st { font-size: 11px; background: var(--paper-2); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+  .spin { display: inline-block; width: 11px; height: 11px; border: 2px solid var(--ink-3); border-top-color: transparent; border-radius: 50%; animation: s 1s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  h2 { font-family: "Hiragino Mincho ProN", "Noto Serif JP", serif; font-size: 17px; margin: 4px 2px 0; display: flex; align-items: center; gap: 8px; }
+  h2 .n { font-family: inherit; font-size: 13px; color: var(--ink-3); font-weight: normal; }
+  h2 button.btn { margin-left: auto; font-size: 13px; padding: 8px 12px; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; font-weight: normal; border-radius: 8px; }
+  .item { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .item.nf { border-color: var(--warn); }
+  .item .cv { width: 58px; height: 84px; flex-shrink: 0; border-radius: 3px 5px 5px 3px; overflow: hidden; background: var(--paper-2); display: grid; place-items: center; color: var(--ink-3); font-size: 11px; text-align: center; }
+  .item .cv img { width: 100%; height: 100%; object-fit: cover; }
+  .item .bd { flex: 1; min-width: 0; }
+  .item .t { font-weight: 600; line-height: 1.35; }
+  .item .a { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .item .note { font-size: 12px; color: var(--warn); margin-top: 4px; }
+  .item .bt { display: flex; gap: 8px; margin-top: 8px; }
+  .item .bt button { flex: 1; padding: 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font: inherit; font-size: 13px; color: var(--ink); }
+  .item .bt button.ok { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .item .bt button.ok { color: #10201b; } }
+  .empty { text-align: center; color: var(--ink-3); font-size: 13px; padding: 18px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 9; max-width: 90vw; }
+  .offline { background: var(--warn-bg); color: var(--warn); font-size: 13px; padding: 10px 14px; border-radius: 10px; }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+<header><b>Hondana</b><span>お家図書館に取り込む</span><span class="total" id="total"></span></header>
+<main>
+  <div class="offline" id="offline" hidden>Mac の Hondana につながりません。同じ Wi-Fi か、Mac で Hondana が起動しているか確認してください。</div>
+
+  <div class="box">
+    <label class="h">置き場所（いま撮るものがある所）</label>
+    <select id="loc"></select>
+  </div>
+
+  <div class="box">
+    <label class="h">撮り方</label>
+    <div class="seg"><button id="m-barcode" class="on">バーコード</button><button id="m-spine">背表紙・表紙</button><button id="m-shelf">本棚を撮る</button></div>
+    <div class="hint" id="mode-hint"></div>
+  </div>
+
+  <div class="shoot">
+    <button class="btn big" id="shoot">📷 撮影する</button>
+    <button class="btn" id="pick">🖼 写真を選ぶ</button>
+  </div>
+  <input type="file" id="cam" accept="image/*" capture="environment">
+  <input type="file" id="gal" accept="image/*" multiple>
+
+  <div class="box">
+    <label class="h">ISBN・JAN を手で入れる</label>
+    <div class="row"><input id="isbn" inputmode="numeric" placeholder="978…"><button class="btn" id="isbn-go">追加</button></div>
+  </div>
+
+  <div class="box" id="ups-box" hidden><div id="ups"></div></div>
+
+  <h2>取り込み待ち <span class="n" id="inbox-n"></span><button class="btn" id="all" hidden>確認済みをすべて追加</button></h2>
+  <div id="inbox" style="display:flex;flex-direction:column;gap:10px"></div>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const T = new URLSearchParams(location.search).get('t') || '';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let mode = localStorage.getItem('hondana-mode') || 'barcode';
+let hasApiKey = false;
+let lastState = null;
+const uploads = []; // {id, name, status, msg}
+
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
+
+async function call(path, body) {
+  const res = await fetch(`${path}?t=${encodeURIComponent(T)}`, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(j.error || `エラー ${res.status}`);
+  return j;
+}
+
+// ---- 置き場所 ----
+function renderLocations(locs) {
+  const sel = $('#loc');
+  const saved = localStorage.getItem('hondana-loc') || '';
+  const list = [...new Set([...(locs || []), ...(saved ? [saved] : [])])];
+  const cur = sel.value || saved;
+  sel.innerHTML = `<option value="">（決めない）</option>` + list.map(l => `<option ${l === cur ? 'selected' : ''}>${esc(l)}</option>`).join('') + `<option value="__new">＋ 新しい置き場所を入力…</option>`;
+}
+$('#loc').onchange = (e) => {
+  if (e.target.value === '__new') {
+    const v = (prompt('置き場所の名前（例：リビングの山、段ボール2）') || '').trim();
+    if (v) { localStorage.setItem('hondana-loc', v); renderLocations(lastState ? lastState.locations : []); $('#loc').value = v; }
+    else e.target.value = localStorage.getItem('hondana-loc') || '';
+  } else localStorage.setItem('hondana-loc', e.target.value);
+};
+
+// ---- 撮り方 ----
+function renderMode() {
+  $('#m-barcode').classList.toggle('on', mode === 'barcode');
+  $('#m-spine').classList.toggle('on', mode === 'spine');
+  $('#m-shelf').classList.toggle('on', mode === 'shelf');
+  $('#m-spine').disabled = !hasApiKey;
+  $('#loc').closest('.box').style.display = mode === 'shelf' ? 'none' : '';
+  $('#mode-hint').innerHTML = mode === 'shelf'
+    ? '本棚の<b>正面から全体</b>が入るように撮ります（空でも本が入っていてもOK）。段の数と寸法を読み取り、Mac の「本棚と並べ方」で並べ方を提案します。' + (hasApiKey ? '' : '<br>寸法の自動読み取りには Claude API キーが必要です（キーがなくても写真は登録され、寸法は Mac で入力できます）。')
+    : mode === 'barcode'
+    ? '本は裏表紙（<b>978</b> で始まるバーコード）、CD・DVD・Blu-ray はケース裏のバーコードが写るように撮ります。何点並べても1枚でOK。ピントが合う距離で。' + (hasApiKey ? '<br>バーコードが無ければ自動で文字から読み取ります。' : '')
+    : '積んだ本や CD・DVD の背や表紙を、文字が読める距離で撮ります。読み取った書名から本を探します（候補が違えば Mac で選び直せます）。';
+  if (!hasApiKey) $('#mode-hint').innerHTML += '<br>背表紙の読み取りは Mac の設定で Claude API キーを入れると使えます。';
+}
+$('#m-barcode').onclick = () => { mode = 'barcode'; localStorage.setItem('hondana-mode', mode); renderMode(); };
+$('#m-shelf').onclick = () => { mode = 'shelf'; localStorage.setItem('hondana-mode', mode); renderMode(); };
+$('#m-spine').onclick = () => { if (!hasApiKey) return; mode = 'spine'; localStorage.setItem('hondana-mode', mode); renderMode(); };
+
+// ---- 撮影・送信 ----
+function resize(file, maxSide = 2600) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.86));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('写真を開けませんでした')); };
+    img.src = url;
+  });
+}
+
+function renderUploads() {
+  $('#ups-box').hidden = !uploads.length;
+  const jobs = (lastState && lastState.jobs) || [];
+  $('#ups').innerHTML = uploads.slice(0, 6).map(u => {
+    const j = u.jobId && jobs.find(x => x.id === u.jobId);
+    const st = j ? j.status : u.status;
+    const msg = j ? j.message : u.msg;
+    const busy = ['sending', 'queued', 'reading', 'searching'].includes(st);
+    const label = { sending: '送信中', queued: '待機中', reading: '読み取り中', searching: '検索中', done: '完了', error: 'エラー' }[st] || st;
+    return `<div class="up ${st === 'error' ? 'error' : ''}"><span class="st">${busy ? '<span class="spin"></span> ' : ''}${label}</span><span>${esc(msg || '')}</span></div>`;
+  }).join('');
+}
+
+async function sendFiles(files) {
+  const location = $('#loc').value === '__new' ? '' : $('#loc').value;
+  for (const f of files) {
+    const u = { id: Math.random().toString(36).slice(2), status: 'sending', msg: '写真を送っています' };
+    uploads.unshift(u); renderUploads();
+    try {
+      const image = await resize(f);
+      const r = await call('/api/photo', { image, mode, location });
+      if (mode === 'shelf') { u.status = 'done'; u.msg = '本棚の写真を送りました。Mac の「本棚と並べ方」で寸法を確認して並べ方を提案できます'; }
+      else { u.jobId = r.job.id; u.status = r.job.status; u.msg = r.job.message; }
+    } catch (e) {
+      u.status = 'error'; u.msg = e.message;
+    }
+    renderUploads();
+  }
+  poll();
+}
+$('#shoot').onclick = () => $('#cam').click();
+$('#pick').onclick = () => $('#gal').click();
+$('#cam').onchange = (e) => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) sendFiles(fs); };
+$('#gal').onchange = (e) => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) sendFiles(fs); };
+
+$('#isbn-go').onclick = async () => {
+  const v = $('#isbn').value.trim();
+  if (!v) return;
+  $('#isbn-go').disabled = true;
+  try {
+    const r = await call('/api/isbn', { isbn: v, location: $('#loc').value === '__new' ? '' : $('#loc').value });
+    if (r.error) toast(r.error); else { toast(r.skipped || '取り込み待ちに追加しました'); $('#isbn').value = ''; }
+  } catch (e) { toast(e.message); }
+  $('#isbn-go').disabled = false;
+  poll();
+};
+
+// ---- 取り込み待ち ----
+function renderInbox(items) {
+  $('#inbox-n').textContent = items.length ? `${items.length}件` : '';
+  const ready = items.filter(it => it.status === 'ready' && !it.duplicateOf && it.book && it.book.title);
+  $('#all').hidden = ready.length < 2;
+  if (!items.length) { $('#inbox').innerHTML = '<div class="empty">撮影すると、ここに候補が並びます</div>'; return; }
+  $('#inbox').innerHTML = items.map(it => {
+    const b = it.book || {};
+    const cv = b.cover ? `<img src="/cover/${encodeURIComponent(b.cover)}?t=${encodeURIComponent(T)}" loading="lazy">` : esc((b.title || '?').slice(0, 12));
+    const cands = it.candidates || [];
+    return `<div class="item ${it.status === 'notfound' ? 'nf' : ''}" data-id="${it.id}">
+      <div class="cv">${cv}</div>
+      <div class="bd">
+        <div class="t">${esc(b.title || '（書名不明）')}</div>
+        <div class="a">${esc((b.authors || []).join('、'))}${b.publisher ? '／' + esc(b.publisher) : ''}${b.field ? '・' + esc(b.field) : ''}</div>
+        ${it.duplicateOf ? `<div class="note">すでに本棚にあります（${it.duplicateOf.copies}冊）</div>` : ''}
+        ${it.status === 'notfound' ? `<div class="note">${esc(it.message || '情報が見つかりません。Mac で編集できます')}</div>` : ''}
+        ${cands.length > 1 ? `<select data-cand style="margin-top:6px;padding:6px;font-size:13px"><option value="">別の候補（${cands.length}件）…</option>${cands.map((c, i) => `<option value="${i}">${esc(c.title)}／${esc((c.authors || []).join('、'))}／${esc(c.publisher)}</option>`).join('')}</select>` : ''}
+        <div class="bt"><button data-no>除外</button><button class="ok" data-ok ${b.title ? '' : 'disabled'}>${it.duplicateOf ? '冊数+1' : '本棚へ'}</button></div>
+      </div></div>`;
+  }).join('');
+}
+$('#inbox').onclick = async (e) => {
+  const card = e.target.closest('[data-id]');
+  if (!card) return;
+  const id = card.dataset.id;
+  try {
+    if (e.target.closest('[data-ok]')) { card.style.opacity = .4; await call('/api/inbox/accept', { id }); toast('本棚に追加しました'); }
+    if (e.target.closest('[data-no]')) { card.style.opacity = .4; await call('/api/inbox/reject', { id }); }
+  } catch (err) { toast(err.message); }
+  poll();
+};
+$('#inbox').onchange = async (e) => {
+  const sel = e.target.closest('[data-cand]');
+  if (!sel || sel.value === '') return;
+  const id = sel.closest('[data-id]').dataset.id;
+  sel.disabled = true;
+  try { await call('/api/inbox/choose', { id, index: Number(sel.value) }); } catch (err) { toast(err.message); }
+  poll();
+};
+$('#all').onclick = async () => {
+  const items = (lastState && lastState.inbox) || [];
+  const ready = items.filter(it => it.status === 'ready' && !it.duplicateOf && it.book && it.book.title);
+  $('#all').disabled = true;
+  for (const it of ready) { try { await call('/api/inbox/accept', { id: it.id }); } catch (_) {} }
+  $('#all').disabled = false;
+  toast(`${ready.length}冊を本棚に追加しました`);
+  poll();
+};
+
+// ---- 状態の取得 ----
+let pollTimer = null;
+async function poll() {
+  clearTimeout(pollTimer);
+  try {
+    const s = await call('/api/state');
+    $('#offline').hidden = true;
+    const changed = JSON.stringify(s) !== JSON.stringify(lastState);
+    lastState = s;
+    if (changed) {
+      hasApiKey = s.hasApiKey;
+      $('#total').textContent = `${s.total}冊`;
+      if (document.activeElement !== $('#loc')) renderLocations(s.locations);
+      renderMode();
+      const ae = document.activeElement;
+      if (!(ae && ae.closest && ae.closest('#inbox'))) renderInbox(s.inbox);
+      renderUploads();
+    }
+  } catch (e) {
+    $('#offline').hidden = false;
+  }
+  const busy = lastState && lastState.jobs.some(j => !['done', 'error'].includes(j.status));
+  pollTimer = setTimeout(poll, document.hidden ? 15000 : busy ? 1500 : 4000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+renderMode();
+poll();
+</script>
+</body>
+</html>
